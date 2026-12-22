@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: #1f2937;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #f4fdf9;
+    background-image:
+      radial-gradient(at 8% 12%, #b8ffe4 0px, transparent 48%),
+      radial-gradient(at 92% 8%, #ecfeff 0px, transparent 46%),
+      radial-gradient(at 78% 88%, #a7f3d0 0px, transparent 45%),
+      radial-gradient(at 18% 92%, #ffffff 0px, transparent 52%),
+      linear-gradient(135deg, #f0fdfa 0%, #ffffff 48%, #ecfeff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .capsule-shell {
+    @apply rounded-[2rem] border border-white/80 bg-white/95 backdrop-blur-md shadow-[0_20px_60px_-15px_rgba(15,76,92,0.08)];
+  }
+
+  .glass-badge {
+    @apply rounded-2xl border border-white/60 bg-white/85 backdrop-blur-md shadow-lg;
+  }
+
+  .capsule-input {
+    @apply w-full rounded-full border border-slate-200/90 bg-white px-5 py-3 text-sm text-clinical-charcoal placeholder:text-slate-400 outline-none transition-all duration-200 focus:border-clinical-teal focus:ring-4 focus:ring-teal-500/15;
+  }
+
+  .pill-chip {
+    @apply inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-all duration-200 select-none cursor-pointer;
+  }
+
+  .pill-chip-idle {
+    @apply border-slate-200 bg-white text-slate-600 hover:border-teal-300 hover:bg-teal-50/40;
+  }
+
+  .pill-chip-active {
+    @apply border-clinical-teal bg-teal-50 text-clinical-deep shadow-sm ring-2 ring-teal-500/20;
+  }
+}

@@ -1,0 +1,2 @@
+# Letakkan file bobot model CNN (.onnx atau .pt) di sini untuk inferensi lokal.
+# Jika kosong, AIInferenceEngine otomatis menggunakan fallback mock inference realistis.

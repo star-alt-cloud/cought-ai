@@ -1,0 +1,40 @@
+# Core Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# Validation & Settings
+pydantic==2.10.4
+pydantic-settings==2.7.1
+email-validator==2.2.0
+
+# Database ORM & Migrations
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
+alembic==1.14.0
+aiosqlite==0.20.0
+
+# Security & Auth
+bcrypt==4.2.1
+PyJWT==2.10.1
+
+# Object Storage (MinIO / S3)
+boto3==1.35.90
+
+# Audio Processing & Scientific Computing
+librosa==0.10.2.post1
+soundfile==0.12.1
+numpy==1.26.4
+scipy==1.14.1
+
+# AI Inference (ONNX Runtime CPU - lightweight & <5s latency)
+onnxruntime==1.20.1
+
+# Optional PyTorch support (commented out by default to keep Docker image fast/light)
+# torch==2.5.1
+
+# Testing & HTTP Client
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1

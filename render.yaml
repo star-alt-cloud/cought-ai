@@ -1,0 +1,43 @@
+# Render Blueprint — Backend FastAPI TBCough AI (Free Tier, tanpa kartu debit/kredit)
+services:
+  - type: web
+    name: tbcough-ai-api
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: ALLOW_LOCAL_STORAGE_FALLBACK
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_PUBLIC_ENDPOINT_URL
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+      - key: S3_BUCKET_AUDIOS
+        value: tbcough-audios
+      - key: S3_BUCKET_MODELS
+        value: tbcough-models
+      - key: S3_REGION
+        value: ap-southeast-1
+      - key: S3_USE_SSL
+        value: "true"

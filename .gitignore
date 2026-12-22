@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+apps/web/build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+apps/api/.env
+apps/web/.env
+
+# Local runtime storage & temp files
+*.db
+*.sqlite
+*.log
+tmp/
+uploads/
+local_storage/
+apps/api/local_storage/
+apps/api/models_store/*.pt
+apps/api/models_store/*.onnx
+!apps/api/models_store/.gitkeep
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

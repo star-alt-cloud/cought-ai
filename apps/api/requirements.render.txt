@@ -1,0 +1,22 @@
+# TBCough AI — Lightweight Backend Dependencies for Render Free Tier (512 MB RAM)
+# FFmpeg + NumPy STFT fallback tetap aktif untuk konversi .webm/.m4a/.ogg -> .wav 16kHz mono
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+pydantic==2.10.4
+pydantic-settings==2.7.1
+email-validator==2.2.0
+
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
+alembic==1.14.0
+aiosqlite==0.20.0
+
+bcrypt==4.2.1
+PyJWT==2.10.1
+boto3==1.35.90
+
+numpy==1.26.4
+soundfile==0.12.1

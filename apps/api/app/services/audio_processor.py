@@ -91,8 +91,29 @@ class AudioProcessor:
             )
         return ext
 
+    @staticmethod
+    def _find_ffmpeg() -> str | None:
+        found = shutil.which("ffmpeg")
+        if found:
+            return found
+
+        # Windows WinGet & common install fallback (no shell restart needed)
+        local_app = Path.home() / "AppData" / "Local" / "Microsoft" / "WinGet" / "Packages"
+        if local_app.exists():
+            matches = list(local_app.glob("Gyan.FFmpeg*/**/ffmpeg.exe"))
+            if matches:
+                return str(matches[0])
+
+        for candidate in (
+            Path("C:/ffmpeg/bin/ffmpeg.exe"),
+            Path("C:/Program Files/ffmpeg/bin/ffmpeg.exe"),
+        ):
+            if candidate.exists():
+                return str(candidate)
+        return None
+
     def _convert_to_wav_ffmpeg(self, raw_bytes: bytes, input_ext: str) -> bytes:
-        ffmpeg_bin = shutil.which("ffmpeg")
+        ffmpeg_bin = self._find_ffmpeg()
         if not ffmpeg_bin:
             if input_ext == ".wav":
                 return raw_bytes

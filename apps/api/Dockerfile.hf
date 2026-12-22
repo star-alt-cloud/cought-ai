@@ -1,0 +1,33 @@
+# TBCough AI — Dockerfile khusus Hugging Face Spaces (100% Gratis, Tanpa Kartu, 2 vCPU & 16 GB RAM)
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PORT=7860 \
+    HOME=/home/user \
+    PATH=/home/user/.local/bin:$PATH
+
+# Install FFmpeg (konversi audio batuk) & libsndfile1 (Librosa/SoundFile)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    libsndfile1 \
+    gcc \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Hugging Face Spaces menjalankan container sebagai UID 1000
+RUN useradd -m -u 1000 user
+USER user
+WORKDIR /home/user/app
+
+COPY --chown=user requirements.txt .
+RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
+
+COPY --chown=user . .
+
+RUN chmod +x /home/user/app/entrypoint.sh && mkdir -p /home/user/app/models_store /home/user/app/local_storage
+
+EXPOSE 7860
+
+ENTRYPOINT ["/home/user/app/entrypoint.sh"]

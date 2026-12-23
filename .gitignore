@@ -31,8 +31,13 @@ tmp/
 uploads/
 local_storage/
 apps/api/local_storage/
+# Local datasets & raw downloaded model archives (>100MB, excluded from Git)
+dataset/
+Model AI/
 apps/api/models_store/*.pt
 apps/api/models_store/*.onnx
+!apps/api/models_store/*.npz
+!apps/api/models_store/*_meta.json
 !apps/api/models_store/.gitkeep
 
 # Testing & Coverage

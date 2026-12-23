@@ -1,0 +1,16 @@
+{
+  "nama_model": "TBCough-Coswara-AcousticMLP",
+  "versi": "v1.1.0-coswara",
+  "akurasi": 69.0,
+  "roc_auc": 0.7374,
+  "precision": 0.462,
+  "recall": 0.6371,
+  "f1": 0.5356,
+  "samples_total": 2206,
+  "samples_train": 1764,
+  "samples_val": 442,
+  "samples_pos": 616,
+  "samples_neg": 1590,
+  "dataset_source": "Coswara (dataset/archive.zip)",
+  "disclaimer": "Dilatih pada dataset Coswara (sehat vs keluhan pernapasan/COVID) sebagai baseline prototipe. Ganti dengan model terlatih dataset klinis TBC (mis. CODA TB) untuk produksi medis."
+}

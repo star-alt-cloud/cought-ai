@@ -130,6 +130,8 @@ async def create_screening(
         mfcc_summary=processed.mfcc_summary,
         rms_energy=processed.rms_energy,
         snr_db=processed.snr_db,
+        waveform=processed.waveform,
+        sample_rate=processed.sample_rate,
     )
 
     # Multimodal risk scoring

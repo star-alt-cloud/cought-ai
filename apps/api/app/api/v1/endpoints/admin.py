@@ -300,10 +300,10 @@ async def upload_ai_model(
 ) -> AIModelResponse:
     """Upload bobot model AI baru (.onnx / .pt) dan opsional langsung diaktifkan."""
     ext = Path(model_file.filename or "").suffix.lower()
-    if ext not in {".onnx", ".pt"}:
+    if ext not in {".onnx", ".pt", ".npz"}:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Format file model harus .onnx atau .pt.",
+            detail="Format file model harus .onnx, .pt, atau .npz.",
         )
 
     existing_v = (

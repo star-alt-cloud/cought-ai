@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-plus-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
   html {
     scroll-behavior: smooth;
   }
